@@ -62,6 +62,13 @@ public class Main {
         System.out.println("\n=== Scenario 7: Find non-existent device ===");
         controller.sendCommand("SENSOR_99 TURN_ON");
 
+        System.out.println("\n=== Scenario 8: Set brightness over the limit ===");
+        controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 300");
+        controller.sendCommand("LIGHT_02 SET_BRIGHTNESS -100");
+
+        System.out.println("\n=== Scenario 9: Unlock with wrong PIN ===");
+        frontDoor.validatePin("4242");
+
         System.out.println("\n=== All scenarios complete ===");
         controller.printAllDevices();
     }

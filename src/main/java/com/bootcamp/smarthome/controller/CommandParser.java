@@ -37,5 +37,6 @@ public class CommandParser {
     public static String extractCommand(String fullCommand) {
         String[] parts = fullCommand.split(" ");
         return parts[1];
+
     }
 }

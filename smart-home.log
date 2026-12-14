@@ -1,0 +1,64 @@
+2026-12-14 04:56:41 WARN  c.b.s.controller.HomeController - Device device=LIGHT_03 is offline
+2026-12-14 04:56:42 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-14 04:56:42 ERROR c.b.s.controller.HomeController - No device found
+2026-12-14 04:56:42 WARN  c.b.s.controller.HomeController - Device is null, device: device=SENSOR_99 not found
+2026-12-14 04:56:42 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Front Door Lock
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-14 04:57:12 WARN  c.b.s.controller.HomeController - Device device=LIGHT_03 is offline
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-14 04:57:12 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-14 04:57:12 ERROR c.b.s.controller.HomeController - No device found
+2026-12-14 04:57:12 WARN  c.b.s.controller.HomeController - Device is null, device: device=SENSOR_99 not found
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=true | brightness= 50%
+2026-12-14 04:57:12 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Front Door Lock
+2026-12-14 04:57:12 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-14 05:15:54 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-14 05:16:15 WARN  c.b.s.controller.HomeController - Device device=LIGHT_03 is offline
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-14 05:16:15 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-14 05:16:15 ERROR c.b.s.controller.HomeController - No device found
+2026-12-14 05:16:15 WARN  c.b.s.controller.HomeController - Device is null, device: device=SENSOR_99 not found
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=true | brightness= 50%
+2026-12-14 05:16:15 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Front Door Lock
+2026-12-14 05:16:15 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)

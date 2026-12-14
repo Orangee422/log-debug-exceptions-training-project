@@ -1,5 +1,10 @@
 package com.bootcamp.smarthome.device;
 
+import com.bootcamp.smarthome.controller.HomeController;
+import com.bootcamp.smarthome.exception.InvalidCommandException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * A PIN-protected smart door lock.
  *
@@ -7,6 +12,7 @@ package com.bootcamp.smarthome.device;
  * Every failed unlock attempt is treated as a security event.
  */
 public class SmartLock extends Device {
+    private static final Logger log = LoggerFactory.getLogger(SmartLock.class);
 
     private boolean isLocked;
     private final String storedPin;
@@ -25,12 +31,27 @@ public class SmartLock extends Device {
      * Validates the supplied PIN against the stored PIN.
      */
     public void validatePin(String pin) {
-        if (pin.equals(storedPin)) {
-            isLocked = false;
-            System.out.println(getName() + " unlocked successfully.");
-        } else {
-            System.out.println("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
+//        if (pin.equals(storedPin)) {
+//            isLocked = false;
+//            System.out.println(getName() + " unlocked successfully.");
+//        } else {
+//            System.out.println("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
+//        }
+        try{
+            checkPinValidation(pin);
+        } catch (InvalidCommandException exception){
+            log.error("SECURITY ALERT: Incorrect PIN entered for name={}", getName());
+            return;
         }
+        isLocked = false;
+        System.out.println(getName() + " unlocked successfully");
+    }
+
+    public void checkPinValidation(String pin) throws InvalidCommandException{
+        if(pin == null || !pin.equals(storedPin)){
+            throw new InvalidCommandException();
+        }
+
     }
 
     public void lock() {

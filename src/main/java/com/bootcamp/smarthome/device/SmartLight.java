@@ -1,5 +1,9 @@
 package com.bootcamp.smarthome.device;
 
+import com.bootcamp.smarthome.exception.InvalidValueException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * A dimmable smart light bulb.
  *
@@ -25,9 +29,20 @@ public class SmartLight extends Device {
      *
      * Valid range: 0–100 inclusive.
      */
-    public void setBrightness(int level) {
+    public void setBrightness(int level){
+        try{
+            checkLightLevel(level);
+        } catch(InvalidValueException exception){
+            return;
+        }
         this.brightness = level;
         System.out.println(getName() + " brightness set to " + level + "%");
+    }
+
+    public void checkLightLevel(int level) throws InvalidValueException{
+        if(level < 0 || level > 100){
+            throw new InvalidValueException("Invalid value !", level, "Value must be in range from 0 to 100 !");
+        }
     }
 
     @Override

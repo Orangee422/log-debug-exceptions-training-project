@@ -1,6 +1,9 @@
 package com.bootcamp.smarthome.controller;
 
 import com.bootcamp.smarthome.device.Device;
+import com.bootcamp.smarthome.exception.HomeAutomationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Central hub that manages all registered smart devices.
@@ -9,6 +12,7 @@ import com.bootcamp.smarthome.device.Device;
  * The controller routes commands to devices by their ID.
  */
 public class HomeController {
+    private static final Logger log = LoggerFactory.getLogger(HomeController.class);
 
     public static final int MAX_DEVICES = 8;
 
@@ -28,13 +32,14 @@ public class HomeController {
      */
     public void addDevice(Device device) {
         if (deviceCount >= MAX_DEVICES) {
-            throw new IllegalStateException(
-                    "Cannot add device '" + device.getDeviceId() +
-                    "': controller is at maximum capacity (" + MAX_DEVICES + ").");
+            log.error("Cannot add device: device={}, controller is at maxiumum capacity(capacity={})", device.getDeviceId(), MAX_DEVICES);
+            throw new IllegalStateException();
+
+
         }
         devices[deviceCount] = device;
         deviceCount++;
-        System.out.println("Device registered: " + device);
+        log.info("Device registered: device={} ", device);
     }
 
     // -------------------------------------------------------------------------
@@ -47,11 +52,18 @@ public class HomeController {
      * Returns {@code null} when no matching device is found.
      */
     public Device findDevice(String deviceId) {
-        for (int i = 0; i <= deviceCount; i++) {
-            if (devices[i] != null && devices[i].getDeviceId().equals(deviceId)) {
-                return devices[i];
+        try{
+            for (int i = 0; i <= deviceCount; i++) {
+                if (devices[i] != null && devices[i].getDeviceId().equals(deviceId)) {
+                    log.info("Found the required device: device={}", devices[i]);
+                    return devices[i];
+                }
             }
+        } catch (ArrayIndexOutOfBoundsException exception){
+            log.error("No device found");
+            return null;
         }
+
         return null;
     }
 
@@ -72,19 +84,40 @@ public class HomeController {
         String deviceId = CommandParser.extractDeviceId(fullCommand);
         String command  = CommandParser.extractCommand(fullCommand);
 
+
         Device device = findDevice(deviceId);
 
-        if (device == null) {
-            System.out.println("Device not found: " + deviceId);
+        try{
+            checkDevice(device, deviceId);
+        } catch (HomeAutomationException exception){
+            log.warn("Device is null, device: device={} not found", deviceId);
             return;
         }
 
-        if (!device.isOnline()) {
-            System.out.println("WARNING: Device '" + deviceId + "' is offline — command skipped.");
+        try{
+            checkDeviceStatus(device, deviceId);
+        } catch(HomeAutomationException exception){
+            log.warn("Device device={} is offline", deviceId);
             return;
         }
 
-        device.executeCommand(command);
+
+        finally{
+            device.executeCommand(command);
+        }
+
+    }
+
+    public void checkDevice(Device device, String deviceID) throws HomeAutomationException{
+        if(device == null){
+            throw new HomeAutomationException();
+        }
+    }
+
+    public void checkDeviceStatus(Device device, String deviceID) throws HomeAutomationException{
+        if(!device.isOnline()){
+            throw new HomeAutomationException();
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -93,10 +126,11 @@ public class HomeController {
 
     /** Prints the status of every registered device. */
     public void printAllDevices() {
-        System.out.println("=== Registered Devices (" + deviceCount + "/" + MAX_DEVICES + ") ===");
+        log.info("Registered devices(deviceCount={}, maxDevices={})", deviceCount, MAX_DEVICES);
         for (int i = 0; i < deviceCount; i++) {
             System.out.println("  " + devices[i]);
         }
+
     }
 
     public int getDeviceCount() {
