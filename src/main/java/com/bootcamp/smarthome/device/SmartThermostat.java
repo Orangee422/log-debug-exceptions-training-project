@@ -39,7 +39,7 @@ public class SmartThermostat extends Device {
 
     public void checkTemperature(double temp) throws InvalidValueException{
         if(temp < 10.0 || temp > 35.0){
-            throw new InvalidValueException("Invalid temperature: ", temp,  "Must be between 10.0 and 35.0");
+            throw new InvalidValueException("Invalid temperature: ", temp,  " Temperature must be between 10.0 and 35.0");
         }
     }
 
