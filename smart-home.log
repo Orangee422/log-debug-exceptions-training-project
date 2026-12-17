@@ -541,3 +541,255 @@ com.bootcamp.smarthome.exception.InvalidCommandException: null is incorrect
 2026-12-17 03:25:20 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='SET_BRIGHTNESS'
 2026-12-17 03:25:20 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Front Door Lock
 2026-12-17 03:25:20 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 TURN_ON'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='TURN_ON'
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_02, command='LIGHT_02 TURN_ON'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='TURN_ON'
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=THERMO_01, command='THERMO_01 SET_TEMP 22.5'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Command executed: deviceId=THERMO_01, command='SET_TEMP 22.5'
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 80'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='SET_BRIGHTNESS 80'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=22.5 °C
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_03, command='LIGHT_03 TURN_ON'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-17 03:43:14 WARN  c.b.s.controller.HomeController - Device LIGHT_03 is offline, command skipped
+2026-12-17 03:43:14 ERROR c.b.s.controller.HomeController - Command 'LIGHT_03 TURN_ON' failed for device 'LIGHT_03'
+com.bootcamp.smarthome.exception.DeviceOfflineException: LIGHT_03 Device is offline: 
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:92)
+	at com.bootcamp.smarthome.Main.main(Main.java:59)
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LOCK_02, command='LOCK_02 UNLOCK'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-17 03:43:14 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-17 03:43:14 ERROR c.b.s.controller.HomeController - Command 'LOCK_02 UNLOCK' failed for device 'LOCK_02'
+com.bootcamp.smarthome.exception.InvalidCommandException: null is invalid
+	at com.bootcamp.smarthome.device.SmartLock.validatePin(SmartLock.java:36)
+	at com.bootcamp.smarthome.device.SmartLock.executeCommand(SmartLock.java:52)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:75)
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=SENSOR_99, command='SENSOR_99 TURN_ON'
+2026-12-17 03:43:14 WARN  c.b.s.controller.HomeController - No device found
+2026-12-17 03:43:14 WARN  c.b.s.controller.HomeController - Device SENSOR_99 not found, command skipped
+2026-12-17 03:43:14 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 300'
+2026-12-17 03:43:14 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 80%
+2026-12-17 03:43:14 ERROR c.b.s.controller.HomeController - Command 'LIGHT_01 SET_BRIGHTNESS 300' failed for device 'LIGHT_01'
+com.bootcamp.smarthome.exception.InvalidValueException: Invalid value for level: 300 (must be between 0 and 100)
+	at com.bootcamp.smarthome.device.SmartLight.setBrightness(SmartLight.java:34)
+	at com.bootcamp.smarthome.device.SmartLight.executeCommand(SmartLight.java:45)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:89)
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 TURN_ON'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='TURN_ON'
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_02, command='LIGHT_02 TURN_ON'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='TURN_ON'
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=THERMO_01, command='THERMO_01 SET_TEMP 22.5'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Command executed: deviceId=THERMO_01, command='SET_TEMP 22.5'
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 80'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='SET_BRIGHTNESS 80'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=22.5 °C
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_03, command='LIGHT_03 TURN_ON'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-17 03:44:51 WARN  c.b.s.controller.HomeController - Device LIGHT_03 is offline, command skipped
+2026-12-17 03:44:51 ERROR c.b.s.controller.HomeController - Command 'LIGHT_03 TURN_ON' failed for device 'LIGHT_03'
+com.bootcamp.smarthome.exception.DeviceOfflineException: LIGHT_03 Device is offline: 
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:92)
+	at com.bootcamp.smarthome.Main.main(Main.java:59)
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LOCK_02, command='LOCK_02 UNLOCK'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-17 03:44:51 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-17 03:44:51 ERROR c.b.s.controller.HomeController - Command 'LOCK_02 UNLOCK' failed for device 'LOCK_02'
+com.bootcamp.smarthome.exception.InvalidCommandException: null is invalid
+	at com.bootcamp.smarthome.device.SmartLock.validatePin(SmartLock.java:36)
+	at com.bootcamp.smarthome.device.SmartLock.executeCommand(SmartLock.java:52)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:75)
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=SENSOR_99, command='SENSOR_99 TURN_ON'
+2026-12-17 03:44:51 WARN  c.b.s.controller.HomeController - No device found
+2026-12-17 03:44:51 WARN  c.b.s.controller.HomeController - Device SENSOR_99 not found, command skipped
+2026-12-17 03:44:51 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 300'
+2026-12-17 03:44:51 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 80%
+2026-12-17 03:44:51 ERROR c.b.s.controller.HomeController - Command 'LIGHT_01 SET_BRIGHTNESS 300' failed for device 'LIGHT_01'
+com.bootcamp.smarthome.exception.InvalidValueException: Invalid value for level: 300 (must be between 0 and 100)
+	at com.bootcamp.smarthome.device.SmartLight.setBrightness(SmartLight.java:34)
+	at com.bootcamp.smarthome.device.SmartLight.executeCommand(SmartLight.java:45)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:89)
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 TURN_ON'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='TURN_ON'
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_02, command='LIGHT_02 TURN_ON'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='TURN_ON'
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=THERMO_01, command='THERMO_01 SET_TEMP 22.5'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Command executed: deviceId=THERMO_01, command='SET_TEMP 22.5'
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 80'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='SET_BRIGHTNESS 80'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=22.5 °C
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_03, command='LIGHT_03 TURN_ON'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-17 03:45:20 WARN  c.b.s.controller.HomeController - Device LIGHT_03 is offline, command skipped
+2026-12-17 03:45:20 ERROR c.b.s.controller.HomeController - Command 'LIGHT_03 TURN_ON' failed for device 'LIGHT_03'
+com.bootcamp.smarthome.exception.DeviceOfflineException: LIGHT_03 Device is offline: 
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:92)
+	at com.bootcamp.smarthome.Main.main(Main.java:59)
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LOCK_02, command='LOCK_02 UNLOCK'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-17 03:45:20 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-17 03:45:20 ERROR c.b.s.controller.HomeController - Command 'LOCK_02 UNLOCK' failed for device 'LOCK_02'
+com.bootcamp.smarthome.exception.InvalidCommandException: null is invalid
+	at com.bootcamp.smarthome.device.SmartLock.validatePin(SmartLock.java:36)
+	at com.bootcamp.smarthome.device.SmartLock.executeCommand(SmartLock.java:52)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:75)
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=SENSOR_99, command='SENSOR_99 TURN_ON'
+2026-12-17 03:45:20 WARN  c.b.s.controller.HomeController - No device found
+2026-12-17 03:45:20 WARN  c.b.s.controller.HomeController - Device SENSOR_99 not found, command skipped
+2026-12-17 03:45:20 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 300'
+2026-12-17 03:45:20 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 80%
+2026-12-17 03:45:20 ERROR c.b.s.controller.HomeController - Command 'LIGHT_01 SET_BRIGHTNESS 300' failed for device 'LIGHT_01'
+com.bootcamp.smarthome.exception.InvalidValueException: Invalid value for level: 300 (must be between 0 and 100)
+	at com.bootcamp.smarthome.device.SmartLight.setBrightness(SmartLight.java:34)
+	at com.bootcamp.smarthome.device.SmartLight.executeCommand(SmartLight.java:45)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:89)
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 TURN_ON'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='TURN_ON'
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_02, command='LIGHT_02 TURN_ON'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='TURN_ON'
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=THERMO_01, command='THERMO_01 SET_TEMP 22.5'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Command executed: deviceId=THERMO_01, command='SET_TEMP 22.5'
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 80'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='SET_BRIGHTNESS 80'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=22.5 °C
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_03, command='LIGHT_03 TURN_ON'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-17 03:46:11 WARN  c.b.s.controller.HomeController - Device LIGHT_03 is offline, command skipped
+2026-12-17 03:46:11 ERROR c.b.s.controller.HomeController - Command 'LIGHT_03 TURN_ON' failed for device 'LIGHT_03'
+com.bootcamp.smarthome.exception.DeviceOfflineException: LIGHT_03 Device is offline: 
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:92)
+	at com.bootcamp.smarthome.Main.main(Main.java:59)
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LOCK_02, command='LOCK_02 UNLOCK'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-17 03:46:11 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-17 03:46:11 ERROR c.b.s.controller.HomeController - Command 'LOCK_02 UNLOCK' failed for device 'LOCK_02'
+com.bootcamp.smarthome.exception.InvalidCommandException: null is invalid
+	at com.bootcamp.smarthome.device.SmartLock.validatePin(SmartLock.java:36)
+	at com.bootcamp.smarthome.device.SmartLock.executeCommand(SmartLock.java:52)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:75)
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=SENSOR_99, command='SENSOR_99 TURN_ON'
+2026-12-17 03:46:11 WARN  c.b.s.controller.HomeController - No device found
+2026-12-17 03:46:11 WARN  c.b.s.controller.HomeController - Device SENSOR_99 not found, command skipped
+2026-12-17 03:46:11 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 300'
+2026-12-17 03:46:11 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 80%
+2026-12-17 03:46:11 ERROR c.b.s.controller.HomeController - Command 'LIGHT_01 SET_BRIGHTNESS 300' failed for device 'LIGHT_01'
+com.bootcamp.smarthome.exception.InvalidValueException: Invalid value for level: 300 (must be between 0 and 100)
+	at com.bootcamp.smarthome.device.SmartLight.setBrightness(SmartLight.java:34)
+	at com.bootcamp.smarthome.device.SmartLight.executeCommand(SmartLight.java:45)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:90)
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50% 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50% 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[THERMO_02] Bedroom Thermostat   | online=true  | on=false | temp=20.0 °C 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LIGHT_04] Hallway Light        | online=true  | on=false | brightness= 50% 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Device registered: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true 
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 TURN_ON'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=false | brightness= 50%
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='TURN_ON'
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_02, command='LIGHT_02 TURN_ON'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_02] Bedroom Light        | online=true  | on=false | brightness= 50%
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_02, command='TURN_ON'
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=THERMO_01, command='THERMO_01 SET_TEMP 22.5'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=20.0 °C
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Command executed: deviceId=THERMO_01, command='SET_TEMP 22.5'
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 80'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 50%
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Command executed: deviceId=LIGHT_01, command='SET_BRIGHTNESS 80'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[THERMO_01] Main Thermostat      | online=true  | on=false | temp=22.5 °C
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_03, command='LIGHT_03 TURN_ON'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_03] Kitchen Light        | online=false | on=false | brightness= 50%
+2026-12-17 03:47:24 WARN  c.b.s.controller.HomeController - Device LIGHT_03 is offline, command skipped
+2026-12-17 03:47:24 ERROR c.b.s.controller.HomeController - Command 'LIGHT_03 TURN_ON' failed for device 'LIGHT_03'
+com.bootcamp.smarthome.exception.DeviceOfflineException: LIGHT_03 Device is offline: 
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:92)
+	at com.bootcamp.smarthome.Main.main(Main.java:59)
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_01] Front Door Lock      | online=true  | on=false | locked=true
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LOCK_02, command='LOCK_02 UNLOCK'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LOCK_02] Back Door Lock       | online=true  | on=false | locked=true
+2026-12-17 03:47:24 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Back Door Lock
+2026-12-17 03:47:24 ERROR c.b.s.controller.HomeController - Command 'LOCK_02 UNLOCK' failed for device 'LOCK_02'
+com.bootcamp.smarthome.exception.InvalidCommandException: null is invalid
+	at com.bootcamp.smarthome.device.SmartLock.validatePin(SmartLock.java:36)
+	at com.bootcamp.smarthome.device.SmartLock.executeCommand(SmartLock.java:52)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:75)
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=SENSOR_99, command='SENSOR_99 TURN_ON'
+2026-12-17 03:47:24 WARN  c.b.s.controller.HomeController - No device found
+2026-12-17 03:47:24 WARN  c.b.s.controller.HomeController - Device SENSOR_99 not found, command skipped
+2026-12-17 03:47:24 DEBUG c.b.s.controller.HomeController - Command received: deviceId=LIGHT_01, command='LIGHT_01 SET_BRIGHTNESS 300'
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Found the required device: device=[LIGHT_01] Living Room Light    | online=true  | on=true | brightness= 80%
+2026-12-17 03:47:24 ERROR c.b.s.controller.HomeController - Command 'LIGHT_01 SET_BRIGHTNESS 300' failed for device 'LIGHT_01'
+com.bootcamp.smarthome.exception.InvalidValueException: Invalid value for level: 300 (must be between 0 and 100)
+	at com.bootcamp.smarthome.device.SmartLight.setBrightness(SmartLight.java:34)
+	at com.bootcamp.smarthome.device.SmartLight.executeCommand(SmartLight.java:45)
+	at com.bootcamp.smarthome.controller.HomeController.sendCommand(HomeController.java:94)
+	at com.bootcamp.smarthome.Main.main(Main.java:90)
+2026-12-17 03:47:24 ERROR c.b.smarthome.device.SmartLock - SECURITY ALERT: Incorrect PIN entered for name=Front Door Lock
+2026-12-17 03:47:24 INFO  c.b.s.controller.HomeController - Registered devices(deviceCount=8, maxDevices=8)

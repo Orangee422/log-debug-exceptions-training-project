@@ -86,8 +86,13 @@ public class Main {
 
 
         System.out.println("\n=== Scenario 8: Set brightness over the limit ===");
-        controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 300");
-        controller.sendCommand("LIGHT_02 SET_BRIGHTNESS -100");
+        try{
+            controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 300");
+            controller.sendCommand("LIGHT_02 SET_BRIGHTNESS -100");
+        } catch(HomeAutomationException e){
+            System.out.println(e.getMessage());
+        }
+
 
         System.out.println("\n=== Scenario 9: Unlock with wrong PIN ===");
         try{
