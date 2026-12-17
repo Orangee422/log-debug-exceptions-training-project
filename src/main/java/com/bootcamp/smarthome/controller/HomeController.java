@@ -1,7 +1,7 @@
 package com.bootcamp.smarthome.controller;
 
 import com.bootcamp.smarthome.device.Device;
-import com.bootcamp.smarthome.exception.HomeAutomationException;
+import com.bootcamp.smarthome.exception.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,7 +33,9 @@ public class HomeController {
     public void addDevice(Device device) {
         if (deviceCount >= MAX_DEVICES) {
             log.error("Cannot add device: device={}, controller is at maxiumum capacity(capacity={})", device.getDeviceId(), MAX_DEVICES);
-            throw new IllegalStateException();
+            throw new IllegalStateException(
+                    "Cannot add device '" + device.getDeviceId() +
+                            "': controller is at maximum capacity (" + MAX_DEVICES + ").");
 
 
         }
@@ -52,19 +54,14 @@ public class HomeController {
      * Returns {@code null} when no matching device is found.
      */
     public Device findDevice(String deviceId) {
-        try{
-            for (int i = 0; i <= deviceCount; i++) {
+            for (int i = 0; i < deviceCount; i++) {
                 if (devices[i] != null && devices[i].getDeviceId().equals(deviceId)) {
                     log.info("Found the required device: device={}", devices[i]);
                     return devices[i];
                 }
             }
-        } catch (ArrayIndexOutOfBoundsException exception){
-            log.error("No device found");
+            log.warn("No device found");
             return null;
-        }
-
-        return null;
     }
 
     // -------------------------------------------------------------------------
@@ -80,46 +77,29 @@ public class HomeController {
      *
      * @param fullCommand the full command string
      */
-    public void sendCommand(String fullCommand) {
+    public void sendCommand(String fullCommand) throws HomeAutomationException {
         String deviceId = CommandParser.extractDeviceId(fullCommand);
-        String command  = CommandParser.extractCommand(fullCommand);
-
-
-        Device device = findDevice(deviceId);
-
-        try{
-            checkDevice(device, deviceId);
-        } catch (HomeAutomationException exception){
-            log.warn("Device is null, device: device={} not found", deviceId);
-            return;
-        }
-
-        try{
-            checkDeviceStatus(device, deviceId);
-        } catch(HomeAutomationException exception){
-            log.warn("Device device={} is offline", deviceId);
-            return;
-        }
-
-
-        finally{
+        String command = CommandParser.extractCommand(fullCommand);
+        log.debug("Command received: deviceId={}, command='{}'", deviceId, fullCommand);
+        try {
+            Device device = findDevice(deviceId);
+            if(device == null){
+                log.warn("Device {} not found, command skipped", deviceId);
+                throw new DeviceNotFoundException("Device not found: ", deviceId);
+            }
+            if (!device.isOnline()) {
+                log.warn("Device {} is offline, command skipped", deviceId);
+                throw new DeviceOfflineException("Device is offline: ", deviceId);
+            }
             device.executeCommand(command);
-        }
-
-    }
-
-    public void checkDevice(Device device, String deviceID) throws HomeAutomationException{
-        if(device == null){
-            throw new HomeAutomationException();
-        }
-    }
-
-    public void checkDeviceStatus(Device device, String deviceID) throws HomeAutomationException{
-        if(!device.isOnline()){
-            throw new HomeAutomationException();
+            log.info("Command executed: deviceId={}, command='{}'", deviceId, command);
+        } catch (HomeAutomationException e) {
+            log.error("Command '{}' failed for device '{}'", fullCommand, deviceId, e);
+            throw new HomeAutomationException("Command '" + fullCommand + "' failed for device '" + deviceId + "'", e);
+        } finally {
+            System.out.println("Command processing ended for device " + deviceId);
         }
     }
-
     // -------------------------------------------------------------------------
     // Utility
     // -------------------------------------------------------------------------

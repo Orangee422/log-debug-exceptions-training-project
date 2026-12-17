@@ -5,6 +5,9 @@ import com.bootcamp.smarthome.device.Device;
 import com.bootcamp.smarthome.device.SmartLight;
 import com.bootcamp.smarthome.device.SmartLock;
 import com.bootcamp.smarthome.device.SmartThermostat;
+import com.bootcamp.smarthome.exception.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Entry point for the Smart Home Controller demo.
@@ -14,7 +17,7 @@ import com.bootcamp.smarthome.device.SmartThermostat;
  */
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws HomeAutomationException {
 
         HomeController controller = new HomeController();
 
@@ -40,14 +43,24 @@ public class Main {
         controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 80");
 
         System.out.println("\n=== Scenario 3: Invalid temperature ===");
-        // This test calls setTemperature() directly to isolate temperature validation.
         Device found = controller.findDevice("THERMO_01");
         SmartThermostat mainThermostat = (SmartThermostat) found;
-        mainThermostat.setTemperature(99.0);
+        // This test calls setTemperature() directly to isolate temperature validation.
+        try{
+            mainThermostat.setTemperature(99.0);
+        } catch(InvalidValueException e){
+            System.out.println(e.getMessage());
+        }
+
 
         System.out.println("\n=== Scenario 4: Offline device ===");
         // LIGHT_03 is offline — command should be skipped with a warning
-        controller.sendCommand("LIGHT_03 TURN_ON");
+        try{
+            controller.sendCommand("LIGHT_03 TURN_ON");
+        } catch (HomeAutomationException e){
+            System.out.println(e.getMessage());
+        }
+
 
         System.out.println("\n=== Scenario 5: Unlock with correct PIN ===");
         // Direct call to validatePin() to demonstrate intended correct behaviour
@@ -57,17 +70,32 @@ public class Main {
         frontDoor.validatePin("4321"); // should print "Front Door Lock unlocked successfully."
 
         System.out.println("\n=== Scenario 6: Unlock with null PIN ===");
-        controller.sendCommand("LOCK_02 UNLOCK");
+
+        try{
+            controller.sendCommand("LOCK_02 UNLOCK");
+        } catch (HomeAutomationException e){
+            System.out.println(e.getMessage());
+        }
 
         System.out.println("\n=== Scenario 7: Find non-existent device ===");
-        controller.sendCommand("SENSOR_99 TURN_ON");
+        try{
+            controller.sendCommand("SENSOR_99 TURN_ON");
+        } catch(DeviceNotFoundException e){
+            System.out.println(e.getMessage());
+        }
+
 
         System.out.println("\n=== Scenario 8: Set brightness over the limit ===");
         controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 300");
         controller.sendCommand("LIGHT_02 SET_BRIGHTNESS -100");
 
         System.out.println("\n=== Scenario 9: Unlock with wrong PIN ===");
-        frontDoor.validatePin("4242");
+        try{
+            frontDoor.validatePin("4242");
+        } catch(InvalidCommandException e){
+            System.out.println(e.getMessage());
+        }
+
 
         System.out.println("\n=== All scenarios complete ===");
         controller.printAllDevices();

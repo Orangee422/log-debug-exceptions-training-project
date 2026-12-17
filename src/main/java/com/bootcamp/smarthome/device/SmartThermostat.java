@@ -27,24 +27,16 @@ public class SmartThermostat extends Device {
      *
      * Valid range: 10.0–35.0 inclusive.
      */
-    public void setTemperature(double temp) {
-        try{
-            checkTemperature(temp);
-        } catch (InvalidValueException exception){
-            return;
+    public void setTemperature(double temp) throws InvalidValueException {
+        if(temp < 10.0 || temp > 35.0){
+            throw new InvalidValueException("Invalid temperature: ", temp,  " Temperature must be between 10.0 and 35.0");
         }
         this.temperature = temp;
         System.out.println(getName() + " temperature set to " + temp + " °C");
     }
 
-    public void checkTemperature(double temp) throws InvalidValueException{
-        if(temp < 10.0 || temp > 35.0){
-            throw new InvalidValueException("Invalid temperature: ", temp,  " Temperature must be between 10.0 and 35.0");
-        }
-    }
-
     @Override
-    public void executeCommand(String command) {
+    public void executeCommand(String command) throws InvalidValueException {
         if (command.startsWith("SET_TEMP")) {
             String[] parts = command.split(" ");
             double temp = (parts.length > 1) ? Double.parseDouble(parts[1]) : 20.0;

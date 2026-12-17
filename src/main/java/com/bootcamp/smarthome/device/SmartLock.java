@@ -30,28 +30,13 @@ public class SmartLock extends Device {
     /**
      * Validates the supplied PIN against the stored PIN.
      */
-    public void validatePin(String pin) {
-//        if (pin.equals(storedPin)) {
-//            isLocked = false;
-//            System.out.println(getName() + " unlocked successfully.");
-//        } else {
-//            System.out.println("SECURITY ALERT: Incorrect PIN entered for " + getName() + ".");
-//        }
-        try{
-            checkPinValidation(pin);
-        } catch (InvalidCommandException exception){
+    public void validatePin(String pin) throws InvalidCommandException {
+        if(pin == null || !pin.equals(storedPin)){
             log.error("SECURITY ALERT: Incorrect PIN entered for name={}", getName());
-            return;
+            throw new InvalidCommandException(pin, "is invalid" );
         }
         isLocked = false;
         System.out.println(getName() + " unlocked successfully");
-    }
-
-    public void checkPinValidation(String pin) throws InvalidCommandException{
-        if(pin == null || !pin.equals(storedPin)){
-            throw new InvalidCommandException();
-        }
-
     }
 
     public void lock() {
@@ -60,7 +45,7 @@ public class SmartLock extends Device {
     }
 
     @Override
-    public void executeCommand(String command) {
+    public void executeCommand(String command) throws InvalidCommandException {
         if (command.startsWith("UNLOCK")) {
             String[] parts = command.split(" ");
             String pin = (parts.length > 1) ? parts[1] : null;
