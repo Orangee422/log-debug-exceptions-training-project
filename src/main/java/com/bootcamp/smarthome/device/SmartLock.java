@@ -33,7 +33,7 @@ public class SmartLock extends Device {
     public void validatePin(String pin) throws InvalidCommandException {
         if(pin == null || !pin.equals(storedPin)){
             log.error("SECURITY ALERT: Incorrect PIN entered for name={}", getName());
-            throw new InvalidCommandException(pin, "is invalid" );
+            throw new InvalidCommandException(pin, "is invalid pin" );
         }
         isLocked = false;
         System.out.println(getName() + " unlocked successfully");
