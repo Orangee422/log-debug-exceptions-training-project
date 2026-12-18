@@ -85,11 +85,11 @@ public class HomeController {
             Device device = findDevice(deviceId);
             if(device == null){
                 log.warn("Device {} not found, command skipped", deviceId);
-                throw new DeviceNotFoundException("Device not found: ", deviceId);
+                throw new DeviceNotFoundException("Device not found: " + deviceId);
             }
             if (!device.isOnline()) {
                 log.warn("Device {} is offline, command skipped", deviceId);
-                throw new DeviceOfflineException("Device is offline: ", deviceId);
+                throw new DeviceOfflineException("Device is offline: "+ deviceId);
             }
             device.executeCommand(command);
             log.info("Command executed: deviceId={}, command='{}'", deviceId, command);

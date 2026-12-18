@@ -6,8 +6,6 @@ import com.bootcamp.smarthome.device.SmartLight;
 import com.bootcamp.smarthome.device.SmartLock;
 import com.bootcamp.smarthome.device.SmartThermostat;
 import com.bootcamp.smarthome.exception.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Entry point for the Smart Home Controller demo.
@@ -88,6 +86,11 @@ public class Main {
         System.out.println("\n=== Scenario 8: Set brightness over the limit ===");
         try{
             controller.sendCommand("LIGHT_01 SET_BRIGHTNESS 300");
+        } catch(HomeAutomationException e){
+            System.out.println(e.getMessage());
+        }
+
+        try{
             controller.sendCommand("LIGHT_02 SET_BRIGHTNESS -100");
         } catch(HomeAutomationException e){
             System.out.println(e.getMessage());
